@@ -16,6 +16,8 @@ namespace Components
 {
     class MemoryTab : public Root<MUI::Group>, public Base
     {
+        MUI::Text mPlainChipRAMSizeText;
+        MUI::Text mPlainFastRAMSizeText;
         MUI::Text mTotalSystemMemoryText;
 
         MUI::Group mComponent;
