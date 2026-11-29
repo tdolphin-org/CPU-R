@@ -11,6 +11,7 @@
 #include "Components/Base.hpp"
 #include "Components/Core/Root.hpp"
 
+#include "MUI/Floattext.hpp"
 #include "MUI/Group.hpp"
 
 namespace Components
@@ -22,6 +23,7 @@ namespace Components
         MUI::Text mArchitectureText;
         MUI::Text mEndiannessText;
         MUI::Text mVendorIdText;
+        MUI::Floattext mFeaturesFloattext;
 
         MUI::Group mComponent;
 
