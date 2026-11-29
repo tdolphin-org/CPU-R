@@ -6,17 +6,19 @@
 
 #include "CPUTab.hpp"
 
-#include "AOS/Exec/Library.hpp"
+#include "AOS/Resources/Processor/Resource.hpp"
 #include "MUI/Core/MakeObject.hpp"
 #include "MUI/Image.hpp"
 
+#include "amiga_std_light/iostream.hpp"
 #include <numeric>
 #include <stdexcept>
 
 namespace Components
 {
     CPUTab::CPUTab()
-      : mCPUInfoGroup(MUI::GroupBuilder().vertical().tagPageMode().object()) // TODO: add CPU info pages for each CPU
+      : mCPUInfos(AOS::Processor::Resource::instance().GetAllCPUs())
+      , mCPUInfoGroup(MUI::GroupBuilder().vertical().tagPageMode().object()) // TODO: add CPU info pages for each CPU
       , mCPUOrCoreCycle(MCC::ActionCycleBuilder().tagWeight(0).object(*this))
       , mCPUCountText(MUI::TextBuilder()
                           .tagShortHelp("Number of CPUs")
@@ -38,6 +40,8 @@ namespace Components
                        .tagChild(MUI::MakeObject::HVSpace())
                        .object())
     {
+        for (const auto &cpuInfo : mCPUInfos)
+            mCPUInfoGroup.AddTail(CPUInfo(cpuInfo));
         mCPUInfoGroup.setActivePage(MUI::Group_ActivePage::First);
     }
 

@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include "AOS/Resources/Processor/CPUInfo.hpp"
+
 #include "Components/Base.hpp"
 #include "Components/Core/Root.hpp"
 
@@ -15,10 +17,14 @@ namespace Components
 {
     class CPUInfo : public Root<MUI::Group>, public Base
     {
+        AOS::Processor::CPUInfo mCPUInfo;
+
+        MUI::Text mCPUModelText;
+
         MUI::Group mComponent;
 
       public:
-        explicit CPUInfo();
+        explicit CPUInfo(const AOS::Processor::CPUInfo &cpuSpec);
 
       protected:
         MUI::Group &muiRoot() const override

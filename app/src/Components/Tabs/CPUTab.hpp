@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "AOS/Exec/Library.hpp"
+#include "AOS/Resources/Processor/CPUInfo.hpp"
 #include "Components/Base.hpp"
 #include "Components/Core/Root.hpp"
 #include "Components/MCC/ActionCycle.hpp"
@@ -19,6 +19,8 @@ namespace Components
 {
     class CPUTab : public Root<MUI::Group>, public Base, public MCC::ActionCycleDispatcher
     {
+        std::vector<AOS::Processor::CPUInfo> mCPUInfos;
+
         MUI::Group mCPUInfoGroup;
         MUI::Cycle mCPUOrCoreCycle;
         MUI::Text mCPUCountText;

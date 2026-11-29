@@ -8,8 +8,11 @@
 
 namespace Components
 {
-    CPUInfo::CPUInfo()
-      : mComponent(MUI::GroupBuilder().vertical().object())
+    CPUInfo::CPUInfo(const AOS::Processor::CPUInfo &cpuSpec)
+      : mCPUInfo(cpuSpec)
+      , mCPUModelText(ValueText("Model of CPU", mCPUInfo.modelString))
+      , mComponent(MUI::GroupBuilder().vertical().tagColumns(2).tagChild(LabelText(MUIX_R "Model:")).tagChild(mCPUModelText).object())
     {
     }
+
 }
