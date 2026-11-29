@@ -17,14 +17,16 @@ namespace Components
 {
     class CPUInfo : public Root<MUI::Group>, public Base
     {
-        AOS::Processor::CPUInfo mCPUInfo;
-
-        MUI::Text mCPUModelText;
+        MUI::Text mModelText;
+        MUI::Text mFamilyText;
+        MUI::Text mArchitectureText;
+        MUI::Text mEndiannessText;
+        MUI::Text mVendorIdText;
 
         MUI::Group mComponent;
 
       public:
-        explicit CPUInfo(const AOS::Processor::CPUInfo &cpuSpec);
+        explicit CPUInfo(const AOS::Processor::CPUInfo &cpuInfo);
 
       protected:
         MUI::Group &muiRoot() const override
