@@ -11,20 +11,26 @@
 #include "MUI/Image.hpp"
 
 #include "amiga_std_light/iostream.hpp"
-#include <numeric>
 #include <stdexcept>
 
 namespace Components
 {
     CPUTab::CPUTab()
       : mCPUInfos(AOS::Processor::Resource::instance().GetAllCPUs())
-      , mCPUInfoGroup(MUI::GroupBuilder().vertical().tagPageMode().object()) // TODO: add CPU info pages for each CPU
-      , mCPUOrCoreCycle(MCC::ActionCycleBuilder().tagWeight(0).object(*this))
-      , mCPUCountText(MUI::TextBuilder()
-                          .tagShortHelp("Number of CPUs")
-                          .tagContents("of " + std::to_string(0))
-                          .tagWeight(0)
-                          .object()) // TODO: set actual number of CPUs
+      , mCPUInfoGroup(MUI::GroupBuilder().vertical().tagPageMode().object())
+      , mCPUOrCoreCycle(MCC::ActionCycleBuilder()
+                            .tagEntries([&] {
+                                std::vector<std::string> entries;
+                                for (size_t i = 0; i < mCPUInfos.size(); i++)
+                                    entries.push_back("CPU #" + std::to_string(i + 1));
+                                if (!entries.empty())
+                                    return entries;
+                                throw std::runtime_error("No CPUs found!");
+                            }())
+                            .tagWeight(0)
+                            .object(*this))
+      , mCPUCountText(
+            MUI::TextBuilder().tagShortHelp("Number of CPUs").tagContents("of " + std::to_string(mCPUInfos.size())).tagWeight(0).object())
       , mComponent(MUI::GroupBuilder()
                        .vertical()
                        .tagChild(MUI::MakeObject::HVSpace())
