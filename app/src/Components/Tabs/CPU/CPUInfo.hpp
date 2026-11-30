@@ -24,6 +24,11 @@ namespace Components
         MUI::Text mEndiannessText;
         MUI::Text mVendorIdText;
         MUI::Floattext mFeaturesFloattext;
+        MUI::Text mCPUL1InstructionCacheText;
+        MUI::Text mCPUL1DataCacheText;
+        MUI::Text mCPUL1CacheText;
+        MUI::Text mCPUL2CacheText;
+        MUI::Text mCPUL3CacheText;
 
         MUI::Group mComponent;
 

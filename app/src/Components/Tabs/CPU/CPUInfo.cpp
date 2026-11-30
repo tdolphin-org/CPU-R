@@ -6,7 +6,7 @@
 
 #include "CPUInfo.hpp"
 
-#include <numeric>
+#include "MUI/Core/MakeObject.hpp"
 
 namespace Components
 {
@@ -17,6 +17,17 @@ namespace Components
       , mEndiannessText(ValueText("Endianness", AOS::Processor::to_string(cpuInfo.endianness)))
       , mVendorIdText(ValueText("Vendor ID", std::to_string(cpuInfo.vendorId)))
       , mFeaturesFloattext(MUI::FloattextBuilder().tagFrame(MUI::Frame::ReadList).tagText("--").object())
+      , mCPUL1InstructionCacheText(
+            ValueText("Level 1 Instructions Cache size",
+                      cpuInfo.l1InstructionCacheSize > 0 ? ToString::FromBytesValue(cpuInfo.l1InstructionCacheSize) : "--", false, -1))
+      , mCPUL1DataCacheText(ValueText("Level 1 Data Cache size",
+                                      cpuInfo.l1DataCacheSize > 0 ? ToString::FromBytesValue(cpuInfo.l1DataCacheSize) : "--", false, -1))
+      , mCPUL1CacheText(
+            ValueText("Level 1 Cache size", cpuInfo.l1CacheSize > 0 ? ToString::FromBytesValue(cpuInfo.l1CacheSize) : "--", false, -1))
+      , mCPUL2CacheText(
+            ValueText("Level 2 Cache size", cpuInfo.l2CacheSize > 0 ? ToString::FromBytesValue(cpuInfo.l2CacheSize) : "--", false, -1))
+      , mCPUL3CacheText(
+            ValueText("Level 3 Cache size", cpuInfo.l3CacheSize > 0 ? ToString::FromBytesValue(cpuInfo.l3CacheSize) : "--", false, -1))
       , mComponent(
             MUI::GroupBuilder()
                 .vertical()
@@ -52,6 +63,31 @@ namespace Components
                               .tagFrameTitle("Additional/Integrated Units")
                               .tagChild(mFeaturesFloattext)
                               .object())
+                .tagChild(MUI::GroupBuilder()
+                              .horizontal()
+                              .tagFrame(MUI::Frame::Group)
+                              .tagBackground(MUI::ImageOrBackground::WindowBack)
+                              .tagFrameTitle("Cache")
+                              .tagChild(MUI::GroupBuilder()
+                                            .horizontal()
+                                            .tagColumns(2)
+                                            .tagChild(LabelText(MUIX_R "Level 1 Instructions Cache:"))
+                                            .tagChild(mCPUL1InstructionCacheText)
+                                            .tagChild(LabelText(MUIX_R "Level 1 Data Cache:"))
+                                            .tagChild(mCPUL1DataCacheText)
+                                            .object())
+                              .tagChild(MUI::MakeObject::VBar(10))
+                              .tagChild(MUI::GroupBuilder()
+                                            .horizontal()
+                                            .tagColumns(2)
+                                            .tagChild(LabelText(MUIX_R "Level 1 Cache:"))
+                                            .tagChild(mCPUL1CacheText)
+                                            .tagChild(LabelText(MUIX_R "Level 2 Cache:"))
+                                            .tagChild(mCPUL2CacheText)
+                                            .tagChild(LabelText(MUIX_R "Level 3 Cache:"))
+                                            .tagChild(mCPUL3CacheText)
+                                            .object())
+                              .object())
                 .object())
     {
 
@@ -60,7 +96,7 @@ namespace Components
             for (size_t i = 0; i < cpuInfo.features.size(); ++i)
             {
                 if (cpuInfo.features.test(i))
-                    result += AOS::Processor::to_string(static_cast<AOS::Processor::CPUFeature>(i)) + (result.empty() ? "" : ", ");
+                    result += (result.empty() ? "" : ", ") + AOS::Processor::to_string(static_cast<AOS::Processor::CPUFeature>(i));
             }
             return result;
         }());
