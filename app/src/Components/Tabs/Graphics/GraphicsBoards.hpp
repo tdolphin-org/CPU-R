@@ -15,6 +15,7 @@ namespace Components
 {
     class GraphicsBoards : public Root<MUI::Group>, public Base
     {
+        MUI::Group mMountedMonitors;
         MUI::Group mComponent;
 
       public:

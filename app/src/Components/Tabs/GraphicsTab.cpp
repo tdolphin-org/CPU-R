@@ -6,10 +6,12 @@
 
 #include "GraphicsTab.hpp"
 
+#include "AOS/Cybergraphics/CybergraphicsBaseScope.hpp"
+
 namespace Components
 {
     GraphicsTab::GraphicsTab()
-      : mGfxSystemText(ValueText("Graphic OS"))
+      : mGfxSystemText(ValueText("Graphic OS", "Unknown"))
       , mGraphicsBoards()
       , mComponent(MUI::GroupBuilder()
                        .vertical()
@@ -23,7 +25,10 @@ namespace Components
                        .tagChild(mGraphicsBoards)
                        .object())
     {
-        mGfxSystemText.setContents("--"); // TODO : get graphic system name
+        CybergraphicsBaseScope cybergraphicsBaseScope(true);
+
+        if (cybergraphicsBaseScope.isOpen())
+            mGfxSystemText.setContents("Cybergraphics");
     }
 
     GraphicsTab::~GraphicsTab() { }

@@ -10,19 +10,39 @@
 #include "amiga_std_light/iostream.hpp"
 #endif
 
-#include "amiga_std_light/sstream.hpp"
-#include <algorithm>
-#include <iomanip>
+#include "AOS/Intuition/Library.hpp"
+#include "MUI/Core/MakeObject.hpp"
 
 namespace Components
 {
     GraphicsBoards::GraphicsBoards()
-      : mComponent(
-            MUI::GroupBuilder().vertical().tagFrame(MUI::Frame::Group).tagFrameTitle("Mounted Devs Monitor(s) / Graphics Card(s)").object())
+      : mMountedMonitors(MUI::GroupBuilder()
+                             .tagFrame(MUI::Frame::Group)
+                             .tagBackground(MUI::ImageOrBackground::WindowBack)
+                             .tagFrameTitle("Mounted Devs Monitor(s)")
+                             .object())
+      , mComponent(MUI::GroupBuilder().vertical().tagChild(mMountedMonitors).object())
     {
+        auto monitors = AOS::Intuition::Library::libGetMonitorList(true);
+        if (monitors.empty())
+            mMountedMonitors.AddMember(MUI::MakeObject::HCenter(MUI::MakeObject::FreeLabel("none")));
+        else
+        {
+            mMountedMonitors.setColumns(6);
+            for (const auto &monitor : monitors)
+            {
+                mMountedMonitors.AddMember(MUI::GroupBuilder()
+                                               .horizontal()
+                                               .tagChild(LabelText("Name:"))
+                                               .tagChild(ValueText("monitor name", monitor.name))
+                                               .tagChild(LabelText("Driver:"))
+                                               .tagChild(ValueText("driver name", monitor.driverName))
+                                               .tagChild(LabelText("Manufacturer:"))
+                                               .tagChild(ValueText("manufacturer name", monitor.manufacturerName))
+                                               .object());
+            }
+        }
     }
 
-    GraphicsBoards::~GraphicsBoards()
-    {
-    }
+    GraphicsBoards::~GraphicsBoards() { }
 }
