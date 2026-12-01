@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "AOS/Graphics/GraphicsBaseScope.hpp"
 #include "AOS/Intuition/IntuitionBaseScope.hpp"
 #include "AOS/OpenURL/OpenURLBaseScope.hpp"
 #include "Core/Singleton.hpp"
@@ -22,6 +23,7 @@ class AppCore
     MuiMasterBaseScope muiBaseScope;
     OpenURLBaseScope openUrlBaseScope;
     IntuitionBaseScope intuitionBaseScope;
+    GraphicsBaseScope graphicsBaseScope;
 
     AppCore();
 

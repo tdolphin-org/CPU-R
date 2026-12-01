@@ -35,3 +35,8 @@ IntuitionBaseScope &AppContextCore::getIntuitionBase() const
 {
     return App::instance().intuitionBaseScope;
 }
+
+GraphicsBaseScope &AppContextCore::getGraphicsBase() const
+{
+    return App::instance().graphicsBaseScope;
+}
