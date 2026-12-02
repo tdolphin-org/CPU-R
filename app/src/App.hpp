@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "AOS/Aros/ArosBaseScope.hpp"
 #include "AOS/Graphics/GraphicsBaseScope.hpp"
 #include "AOS/Intuition/IntuitionBaseScope.hpp"
 #include "AOS/OpenURL/OpenURLBaseScope.hpp"
@@ -20,6 +21,7 @@ class AppCore
     friend class AppContextCore;
 
     // open libraries, close on destructor
+    ArosBaseScope arosBaseScope;
     MuiMasterBaseScope muiBaseScope;
     OpenURLBaseScope openUrlBaseScope;
     IntuitionBaseScope intuitionBaseScope;

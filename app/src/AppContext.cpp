@@ -26,6 +26,11 @@ AppContextCore::~AppContextCore()
 #endif
 }
 
+ArosBaseScope &AppContextCore::getArosBase() const
+{
+    return App::instance().arosBaseScope;
+}
+
 OpenURLBaseScope &AppContextCore::getOpenURLBase() const
 {
     return App::instance().openUrlBaseScope;

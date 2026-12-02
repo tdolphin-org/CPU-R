@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include "AOS/Aros/ArosBaseScope.hpp"
 #include "AOS/Graphics/GraphicsBaseScope.hpp"
 #include "AOS/Intuition/IntuitionBaseScope.hpp"
 #include "AOS/OpenURL/OpenURLBaseScope.hpp"
@@ -19,6 +20,7 @@ class AppContextCore
     ~AppContextCore();
 
   public:
+    ArosBaseScope &getArosBase() const;
     OpenURLBaseScope &getOpenURLBase() const;
     IntuitionBaseScope &getIntuitionBase() const;
     GraphicsBaseScope &getGraphicsBase() const;
