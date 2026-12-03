@@ -19,16 +19,12 @@ namespace Components
     class OSTab : public Root<MUI::Group>, public Base
     {
         MUI::Text mFullOSNameText;
-        MUI::Text mUserText;
-        MUI::Text mUserLoginText;
-        MUI::Text mUserHomePathText;
+        MUI::Text mBuildDateText;
+        MUI::Text mVariantText;
+        MUI::Text mArchitectureText;
+        MUI::Text mAbiVersionText;
         MUI::Text mKickstartVersionText;
-        MUI::Text mExecVersionText;
-        MUI::Text mAmbientVersionText;
-        MUI::Text mWorkbenchVersionText;
-        MUI::Text mTimeZoneText;
-        MUI::Text mCodePageText;
-        MUI::Text mLocaleText;
+        MUI::Text mKickstartRevisionText;
 
         MUI::List mLoadedLibrariesList;
         MUI::List mLoadedDevicesList;

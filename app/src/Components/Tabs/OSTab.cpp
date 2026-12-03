@@ -6,28 +6,27 @@
 
 #include "OSTab.hpp"
 
+#include "AOS/Aros/Library.hpp"
 #include "AOS/Dos/Library.hpp"
 #include "AOS/Exec/Library.hpp"
-#include "AppContext.hpp"
 #include "Core/StringUtils.hpp"
 #include "MUI/Core/MakeObject.hpp"
 #include "MUI/Listview.hpp"
-#include "ProgDefines.hpp"
+
+#include "amiga_std_light/iostream.hpp"
+#include <aros/inquire.h>
+#include <proto/aros.h>
 
 namespace Components
 {
     OSTab::OSTab()
       : mFullOSNameText(ValueText("Full name of Operating System and version, copyrights etc", "--", true))
-      , mUserText(ValueText("Current user login (env variable USER)"))
-      , mUserLoginText(ValueText("Current user login (env variable LOGNAME)"))
-      , mUserHomePathText(ValueText("Current user home path (env variable HOME)"))
+      , mBuildDateText(ValueText("Build date"))
+      , mVariantText(ValueText("Variant (env variable VARIANT)"))
+      , mArchitectureText(ValueText("Architecture (env variable ARCHITECTURE)", "--"))
+      , mAbiVersionText(ValueText("ABI Version"))
       , mKickstartVersionText(ValueText("Kickstart Version"))
-      , mExecVersionText(ValueText("Exec Version"))
-      , mAmbientVersionText(ValueText("Ambient Version", "--"))
-      , mWorkbenchVersionText(ValueText("Workbench Version"))
-      , mTimeZoneText(ValueText("Current time zone"))
-      , mCodePageText(ValueText("Current code page"))
-      , mLocaleText(ValueText("Current locale"))
+      , mKickstartRevisionText(ValueText("Kickstart Revision"))
       , mLoadedLibrariesList(MUI::ListBuilder()
                                  .tagFrame(MUI::Frame::ReadList)
                                  .tagConstructHookString()
@@ -72,60 +71,42 @@ namespace Components
                        .tagChild(MUI::GroupBuilder()
                                      .tagFrame(MUI::Frame::Group)
                                      .tagFrameTitle("Operating System")
-                                     .tagChild(mFullOSNameText)
                                      .tagChild(MUI::GroupBuilder()
-                                                   .tagColumns(8)
-                                                   .tagChild(LabelText(MUIX_R "User:"))
-                                                   .tagChild(mUserText)
-                                                   .tagChild(LabelText(MUIX_R "Login:"))
-                                                   .tagChild(mUserLoginText)
-                                                   .tagChild(LabelText(MUIX_R "Home path:"))
-                                                   .tagChild(mUserHomePathText)
-                                                   .tagChild(LabelText(MUIX_R "Kickstart:"))
+                                                   .horizontal()
+                                                   .tagChild(LabelText(MUIX_R "Full Name:"))
+                                                   .tagChild(mFullOSNameText)
+                                                   .tagChild(LabelText(MUIX_R "Build Date:"))
+                                                   .tagChild(mBuildDateText)
+                                                   .object())
+                                     .tagChild(MUI::GroupBuilder()
+                                                   .horizontal()
+                                                   .tagChild(LabelText(MUIX_R "Variant:"))
+                                                   .tagChild(mVariantText)
+                                                   .tagChild(LabelText(MUIX_R "Architecture:"))
+                                                   .tagChild(mArchitectureText)
+                                                   .tagChild(LabelText(MUIX_R "ABI Version:"))
+                                                   .tagChild(mAbiVersionText)
+                                                   .tagChild(LabelText(MUIX_R "Kickstart Version:"))
                                                    .tagChild(mKickstartVersionText)
-                                                   .tagChild(LabelText(MUIX_R "Exec:"))
-                                                   .tagChild(mExecVersionText)
-                                                   .tagChild(LabelText(MUIX_R "Ambient:"))
-                                                   .tagChild(mAmbientVersionText)
-                                                   .tagChild(LabelText(MUIX_R "Workbench:"))
-                                                   .tagChild(mWorkbenchVersionText)
-                                                   .tagChild(LabelText(MUIX_R "Time Zone:"))
-                                                   .tagChild(mTimeZoneText)
-                                                   .tagChild(LabelText(MUIX_R "Locale:"))
-                                                   .tagChild(mLocaleText)
-                                                   .tagChild(LabelText(MUIX_R "Code Page:"))
-                                                   .tagChild(mCodePageText)
-                                                   .tagChild(MUI::MakeObject::HVSpace())
-                                                   .tagChild(MUI::MakeObject::HVSpace())
+                                                   .tagChild(LabelText(MUIX_R "Kickstart Revision:"))
+                                                   .tagChild(mKickstartRevisionText)
                                                    .object())
                                      .object())
                        .tagChild(MUI::MakeObject::CLabel("Loaded Exec Nodes"))
                        .tagChild(mExecNodesTabs)
                        .object())
     {
-        // user related
-        auto user = AOS::Dos::Library::libGetVar("USER");
-        mUserText.setContents(user.has_value() ? user.value() : "--");
-        auto login = AOS::Dos::Library::libGetVar("LOGNAME");
-        mUserLoginText.setContents(login.has_value() ? login.value() : "--");
-        auto home = AOS::Dos::Library::libGetVar("HOME");
-        mUserHomePathText.setContents(home.has_value() ? home.value() : "--");
+        auto osInfo = AOS::Aros::Library::GetArosInfo();
 
-        // kickstart version and others
-        auto kickstart = AOS::Dos::Library::libGetVar("Kickstart");
-        mKickstartVersionText.setContents(kickstart.has_value() ? "v" + StringUtils::Split(kickstart.value()).back() : "??");
-
-        auto workbench = AOS::Dos::Library::libGetVar("Workbench");
-        mWorkbenchVersionText.setContents(workbench.has_value() ? "v" + StringUtils::Split(workbench.value()).back() : "--");
-
-        auto timezone = AOS::Dos::Library::libGetVar("TZ");
-        mTimeZoneText.setContents(timezone.has_value() ? timezone.value() : "--");
-        auto codepage = AOS::Dos::Library::libGetVar("CODEPAGE");
-        mCodePageText.setContents(codepage.has_value() ? codepage.value() : "--");
-        auto locale = AOS::Dos::Library::libGetVar("Language");
-        mLocaleText.setContents(locale.has_value() ? locale.value() : "--");
-
-        mExecVersionText.setContents("v" + AOS::Exec::Library::GetVersion());
+        mFullOSNameText.setContents("AROS " + std::to_string(osInfo.version) + " Release " + std::to_string(osInfo.releaseMajor) + "."
+                                    + std::to_string(osInfo.releaseMinor) + " ("
+                                    + AOS::Dos::Library::libDateToStrForDays(osInfo.releaseDate) + ")");
+        mBuildDateText.setContents(osInfo.buildDate.has_value() ? osInfo.buildDate.value() : "--");
+        mVariantText.setContents(osInfo.variant.has_value() ? osInfo.variant.value() : "--");
+        mArchitectureText.setContents(osInfo.architecture.has_value() ? osInfo.architecture.value() : "--");
+        mAbiVersionText.setContents(std::to_string(osInfo.abiMajor));
+        mKickstartVersionText.setContents(osInfo.kickstartVersion.has_value() ? std::to_string(osInfo.kickstartVersion.value()) : "--");
+        mKickstartRevisionText.setContents(osInfo.kickstartRevision.has_value() ? std::to_string(osInfo.kickstartRevision.value()) : "--");
 
         auto isLibrary = [](const AOS::Exec::NodeInfo &node) -> bool { return StringUtils::hasSuffix(node.name, ".library"); };
         auto isDatatype = [](const AOS::Exec::NodeInfo &node) -> bool {
