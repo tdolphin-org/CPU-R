@@ -13,10 +13,6 @@
 #include "MUI/Core/MakeObject.hpp"
 #include "MUI/Listview.hpp"
 
-#include "amiga_std_light/iostream.hpp"
-#include <aros/inquire.h>
-#include <proto/aros.h>
-
 namespace Components
 {
     OSTab::OSTab()
@@ -27,37 +23,16 @@ namespace Components
       , mAbiVersionText(ValueText("ABI Version"))
       , mKickstartVersionText(ValueText("Kickstart Version"))
       , mKickstartRevisionText(ValueText("Kickstart Revision"))
-      , mLoadedLibrariesList(MUI::ListBuilder()
-                                 .tagFrame(MUI::Frame::ReadList)
-                                 .tagConstructHookString()
-                                 .tagDestructHookString()
-                                 .tagFormat("BAR,")
-                                 .tagTitle(false)
-                                 .object())
-      , mLoadedDevicesList(
-            MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().tagFormat("BAR,").object())
-      , mLoadedDatatypesList(MUI::ListBuilder()
-                                 .tagFrame(MUI::Frame::ReadList)
-                                 .tagConstructHookString()
-                                 .tagDestructHookString()
-                                 .tagFormat("BAR,")
-                                 .tagTitle(false)
-                                 .object())
-      , mLoadedMUIList(MUI::ListBuilder()
-                           .tagFrame(MUI::Frame::ReadList)
-                           .tagConstructHookString()
-                           .tagDestructHookString()
-                           .tagFormat("BAR,")
-                           .tagTitle(false)
-                           .object())
+      , mLoadedLibrariesList(
+            MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().tagTitle(false).object())
+      , mLoadedDevicesList(MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().object())
+      , mLoadedDatatypesList(
+            MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().tagTitle(false).object())
+      , mLoadedMUIList(
+            MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().tagTitle(false).object())
       , mLoadedResourcesList(MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().object())
-      , mLoadedOtherList(MUI::ListBuilder()
-                             .tagFrame(MUI::Frame::ReadList)
-                             .tagConstructHookString()
-                             .tagDestructHookString()
-                             .tagFormat("BAR,")
-                             .tagTitle(false)
-                             .object())
+      , mLoadedOtherList(
+            MUI::ListBuilder().tagFrame(MUI::Frame::ReadList).tagConstructHookString().tagDestructHookString().tagTitle(false).object())
       , mExecNodesTabs({
             { "Libraries", mLoadedLibrariesList },
             { "Devices", mLoadedDevicesList },
@@ -123,15 +98,14 @@ namespace Components
         for (const auto &entry : allLibraries)
         {
             std::string version = entry.version.has_value() ? entry.version.value() : "??";
-            const char *arr[] = { entry.name.c_str(), version.c_str(), nullptr };
             if (isLibrary(entry))
-                mLoadedLibrariesList.InsertSingleSorted(arr);
+                mLoadedLibrariesList.InsertSingleSorted(entry.name + " (" + version + ")");
             else if (isDatatype(entry))
-                mLoadedDatatypesList.InsertSingleSorted(arr);
+                mLoadedDatatypesList.InsertSingleSorted(entry.name + " (" + version + ")");
             else if (isMUI(entry))
-                mLoadedMUIList.InsertSingleSorted(arr);
+                mLoadedMUIList.InsertSingleSorted(entry.name + " (" + version + ")");
             else
-                mLoadedOtherList.InsertSingleSorted(arr);
+                mLoadedOtherList.InsertSingleSorted(entry.name + " (" + version + ")");
         }
 
         mLoadedLibrariesList.setQuiet(false);
@@ -144,8 +118,7 @@ namespace Components
         for (const auto &entry : allDevices)
         {
             std::string version = entry.version.has_value() ? entry.version.value() : "??";
-            const char *arr[] = { entry.name.c_str(), version.c_str(), nullptr };
-            mLoadedDevicesList.InsertSingleSorted(arr);
+            mLoadedDevicesList.InsertSingleSorted(entry.name + " (" + version + ")");
         }
         mLoadedDevicesList.setQuiet(false);
 
