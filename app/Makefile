@@ -35,7 +35,7 @@ build: out/aros/x86_64
 	MUICPP_PATH=../../AmigaOS.MUI.cpp.wrapper \
 	CPPC=$(CPPC) CC=$(CC) STRIP=$(STRIP) OBJDUMP=$(OBJDUMP) \
 	MORE_CPP_FLAGS="-std=gnu++17 --sysroot=$(AROS_SYSROOT)" \
-	MORE_LFLAGS="" \
+	MORE_LFLAGS="--sysroot=$(AROS_SYSROOT)" \
 	all
 
 out/aros/x86_64:

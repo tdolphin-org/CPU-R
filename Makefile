@@ -45,8 +45,6 @@ build_out:
 	done
 	mkdir -p $(OUT_APP_PATH)/images
 	cp -r data/images/* $(OUT_APP_PATH)/images
-	mkdir -p $(OUT_APP_PATH)/specs
-	cp -r data/specs/*.csv $(OUT_APP_PATH)/specs
 	cp docs/header.readme $(OUT_APP_PATH)/CPU-R.readme
 	sed -i "s/%VERSION%/$(APP_VERSION)/g" $(OUT_APP_PATH)/CPU-R.readme
 	fold -w78 -s docs/CPU-R.readme >> $(OUT_APP_PATH)/CPU-R.readme
