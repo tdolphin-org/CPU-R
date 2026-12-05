@@ -41,6 +41,11 @@ IntuitionBaseScope &AppContextCore::getIntuitionBase() const
     return App::instance().intuitionBaseScope;
 }
 
+OopBaseScope &AppContextCore::getOopBase() const
+{
+    return App::instance().oopBaseScope;
+}
+
 GraphicsBaseScope &AppContextCore::getGraphicsBase() const
 {
     return App::instance().graphicsBaseScope;

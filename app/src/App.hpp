@@ -9,6 +9,7 @@
 #include "AOS/Aros/ArosBaseScope.hpp"
 #include "AOS/Graphics/GraphicsBaseScope.hpp"
 #include "AOS/Intuition/IntuitionBaseScope.hpp"
+#include "AOS/Oop/OopBaseScope.hpp"
 #include "AOS/OpenURL/OpenURLBaseScope.hpp"
 #include "Core/Singleton.hpp"
 #include "MUI/Core/MuiMasterBaseScope.hpp"
@@ -26,6 +27,7 @@ class AppCore
     OpenURLBaseScope openUrlBaseScope;
     IntuitionBaseScope intuitionBaseScope;
     GraphicsBaseScope graphicsBaseScope;
+    OopBaseScope oopBaseScope;
 
     AppCore();
 
