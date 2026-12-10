@@ -29,7 +29,7 @@ BINPATH = out/$(SUB_BUILD_PATH)
 include makefile.gen.version.mk
 
 AOS_WRAPPER_PATH = ${AOSCPP_PATH}/wrappers
-AOS_WRAPPER_MODULES = Core \
+AOS_WRAPPER_MODULES = Core PCI \
 	AOS/Exec AOS/AmigaLib AOS/OpenURL AOS/Graphics AOS/Cybergraphics AOS/Dos AOS/Icon \
 	AOS/Intuition AOS/ASL AOS/Aros AOS/Oop \
 	AOS/Resources/Processor
@@ -47,7 +47,7 @@ MUI_COMPONENTS_OBJS = $(patsubst $(MUI_COMPONENTS_PATH)/src/%.cpp,$(MUI_COMPONEN
 MUI_COMPONENTS_LIB = obj/$(SUB_BUILD_PATH)/libmui_components.a
 
 MODULES_COMPONENTS = Components Components/Buttons Components/Core Components/Tabs Components/Tabs/CPU Components/Tabs/Memory Components/Tabs/Expansions \
-	Components/Tabs/Graphics Components/Tabs/Boards Components/Windows Components/Menus
+	Components/Tabs/Graphics Components/Tabs/Boards Components/Windows Components/Menus Components/MCC
 MODULES = $(MODULES_COMPONENTS) FileResources TextResources DataInfo
 
 SRC_DIRS = src $(addprefix src/,$(MODULES))
