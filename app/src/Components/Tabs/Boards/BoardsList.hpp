@@ -13,14 +13,28 @@
 #include "MUI/Group.hpp"
 #include "MUI/List.hpp"
 
+#include <vector>
+
 namespace Components
 {
+    struct HiddSpec
+    {
+        unsigned long vendorID;
+        unsigned long deviceID;
+        unsigned long classCode;
+        unsigned long subClassCode;
+        unsigned long subsystemVendorID;
+        unsigned long subsystemID;
+        unsigned long romBase;
+        unsigned long romSize;
+    };
+
     class BoardsList : public Root<MUI::List>, public MCC::ActionListDispatcher
     {
         MUI::List mComponent;
 
       public:
-        explicit BoardsList(); // TODO : pass actual list of boards to constructor
+        explicit BoardsList(const std::vector<HiddSpec> &boards);
 
       protected:
         // implements pure virtual MCC::ActionListDispatcher

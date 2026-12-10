@@ -6,6 +6,8 @@
 
 #include "BoardsList.hpp"
 
+#include "Components/DataType/BoardRef.hpp"
+#include "PCI/IdDatabase.hpp"
 #include "WindowManager.hpp"
 
 #include "amiga_std_light/sstream.hpp"
@@ -13,18 +15,25 @@
 
 namespace Components
 {
-    const char *titles[] = { "[ID] Vendor", "[ID] Device", "Class", "Subsystem ID", nullptr };
-
-    BoardsList::BoardsList()
+    BoardsList::BoardsList(const std::vector<HiddSpec> &boards)
       : mComponent(MCC::ActionListBuilder()
-                       .tagConstructHookString()
-                       .tagDestructHookString()
-                       .tagFormat("BAR MINWIDTH=0,BAR MINWIDTH=0,BAR MINWIDTH=0,")
+                       .tagFormat("BAR,BAR,BAR,")
                        .tagTitle(true)
                        .tagFrame(MUI::Frame::Group)
                        .object(*this))
     {
-        // TODO: populate list with boards
+        BoardRef boardRefTest { "[0xffff] Test Manufacturer", "[0xff] Test Product", "Test Class", "Test Additional Info" };
+        mComponent.InsertSingleBottom(&boardRefTest);
+
+        for (auto &board : boards)
+        {
+            const std::string vendorId = board.vendorID != 0 ? ToString::FromHexValue(board.vendorID, 4) : "";
+            const std::string deviceId = board.deviceID != 0 ? ToString::FromHexValue(board.deviceID, 4) : "";
+
+            BoardRef boardRef { "[" + vendorId + "] " + PCI::IdDatabase::GetVendorName(board.vendorID), "[" + deviceId + "] ",
+                                PCI::IdDatabase::GetClassName(board.classCode), "" };
+            mComponent.InsertSingleBottom(&boardRef);
+        }
     }
 
     unsigned long BoardsList::OnActiveEntry()
