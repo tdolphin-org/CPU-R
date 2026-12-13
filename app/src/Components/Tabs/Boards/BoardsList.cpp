@@ -24,7 +24,8 @@ namespace Components
             const std::string vendorId = board.vendorID != 0 ? ToString::FromHexValue(board.vendorID, 4) : "";
             const std::string deviceId = board.deviceID != 0 ? ToString::FromHexValue(board.deviceID, 4) : "";
 
-            auto boardRef = BoardRef { "[" + vendorId + "] " + PCI::IdDatabase::GetVendorName(board.vendorID), "[" + deviceId + "] ",
+            auto boardRef = BoardRef { "[" + vendorId + "] " + PCI::IdDatabase::GetVendorName(board.vendorID),
+                                       "[" + deviceId + "] " + PCI::IdDatabase::GetDeviceName(board.vendorID, board.deviceID),
                                        PCI::IdDatabase::GetClassName(board.classCode), "" };
             mComponent.InsertSingleBottom(&boardRef);
         }

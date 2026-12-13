@@ -17,6 +17,7 @@
 #include "Components/DataType/BoardRef.hpp"
 #include "MUI/Notifier/Notifier.hpp"
 
+#include "SDI/SDI_hook.h"
 #include "SDI/platform_macros.hpp"
 
 // struct Towar *towar reg(a1), APTR mempool reg(a2)
