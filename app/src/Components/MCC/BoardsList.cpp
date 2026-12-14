@@ -20,7 +20,6 @@
 #include "SDI/SDI_hook.h"
 #include "SDI/platform_macros.hpp"
 
-// struct Towar *towar reg(a1), APTR mempool reg(a2)
 static size_t ConstructEntry(struct IClass *, Boopsiobject *, struct MUIP_List_Construct *msg)
 {
     BoardRef *copy = (BoardRef *)AllocPooled(msg->pool, sizeof(BoardRef));

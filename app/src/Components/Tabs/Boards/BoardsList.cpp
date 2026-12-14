@@ -8,16 +8,19 @@
 
 #include "Components/DataType/BoardRef.hpp"
 #include "Components/MCC/BoardsList.hpp"
+#include "DataInfo/BoardInfo.hpp"
 #include "PCI/IdDatabase.hpp"
 #include "WindowManager.hpp"
 
+#include "amiga_std_light/iostream.hpp"
 #include "amiga_std_light/sstream.hpp"
 #include <iomanip>
 
 namespace Components
 {
     BoardsList::BoardsList(const std::vector<HiddSpec> &boards)
-      : mComponent(MCC::BoardsListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object())
+      : mBoards(boards)
+      , mComponent(MCC::BoardsListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object())
     {
         for (auto &board : boards)
         {
@@ -34,26 +37,15 @@ namespace Components
     unsigned long BoardsList::OnActiveEntry()
     {
         auto activeEntry = mComponent.getActive();
+
+        std::cout << "BoardsList::OnActiveEntry() activeEntry = " << activeEntry << std::endl;
+
         if (activeEntry < 0)
             return 0;
 
-        if (!WindowManager::instance().getBoardAttributesWindow().isOpen())
-            return 0;
+        std::cout << "going to open board attributes window for entry " << activeEntry << std::endl;
 
-        // when board attributes window is open, than activate entry also show attributes of the active board
-        OpenBoardAttributes(activeEntry);
-
-        return 0;
-    }
-
-    unsigned long BoardsList::OnDoubleClickEntry()
-    {
-        auto activeEntry = mComponent.getActive();
-        if (activeEntry < 0)
-            return 0;
-
-        // when entry is double clicked, than open board attributes window (or bring it to front if already open) and show attributes of the
-        // active board
+        // when entry is clicked, than open board attributes window (or bring it to front if already open) and show attributes of the board
         OpenBoardAttributes(activeEntry);
 
         return 0;
@@ -61,6 +53,9 @@ namespace Components
 
     void BoardsList::OpenBoardAttributes(const long activeEntry) const
     {
-        // TODO : get board attributes and open board attributes window with them
+        auto hiddSpec = mBoards[activeEntry];
+        WindowManager::instance().getBoardAttributesWindow().Open({ PCI::IdDatabase::GetVendorName(hiddSpec.vendorID),
+                                                                    PCI::IdDatabase::GetDeviceName(hiddSpec.vendorID, hiddSpec.deviceID),
+                                                                    PCI::IdDatabase::GetClassName(hiddSpec.classCode), hiddSpec });
     }
 }

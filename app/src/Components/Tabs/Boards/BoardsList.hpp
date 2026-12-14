@@ -8,7 +8,7 @@
 
 #include "Components/Core/Root.hpp"
 #include "Components/MCC/ActionList.hpp"
-#include "DataInfo/BoardInfo.hpp"
+#include "DataInfo/HiddSpec.hpp"
 
 #include "MUI/Group.hpp"
 #include "MUI/List.hpp"
@@ -17,20 +17,10 @@
 
 namespace Components
 {
-    struct HiddSpec
-    {
-        unsigned long vendorID;
-        unsigned long deviceID;
-        unsigned long classCode;
-        unsigned long subClassCode;
-        unsigned long subsystemVendorID;
-        unsigned long subsystemID;
-        unsigned long romBase;
-        unsigned long romSize;
-    };
-
     class BoardsList : public Root<MUI::List>, public MCC::ActionListDispatcher
     {
+        std::vector<HiddSpec> mBoards;
+
         MUI::List mComponent;
 
       public:
@@ -39,7 +29,6 @@ namespace Components
       protected:
         // implements pure virtual MCC::ActionListDispatcher
         unsigned long OnActiveEntry() override;
-        unsigned long OnDoubleClickEntry() override;
 
       protected:
         MUI::List &muiRoot() const override

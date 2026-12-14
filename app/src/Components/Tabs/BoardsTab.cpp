@@ -19,7 +19,7 @@
 
 OOP_AttrBase HiddPCIDeviceAttrBase;
 
-static Components::HiddSpec ReadHiddSpec(OOP_Object *dev)
+static HiddSpec ReadHiddSpec(OOP_Object *dev)
 {
     IPTR vendorID = 0;
     IPTR deviceID = 0;
@@ -51,14 +51,14 @@ static Components::HiddSpec ReadHiddSpec(OOP_Object *dev)
 
 static IPTR enumerator(struct Hook *hook, OOP_Object *dev, APTR msg)
 {
-    auto *boards = static_cast<std::vector<Components::HiddSpec> *>(hook->h_Data);
+    auto *boards = static_cast<std::vector<HiddSpec> *>(hook->h_Data);
     boards->push_back(ReadHiddSpec(dev));
     return 0;
 }
 
-static std::vector<Components::HiddSpec> EnumeratePciDevices()
+static std::vector<HiddSpec> EnumeratePciDevices()
 {
-    std::vector<Components::HiddSpec> boards;
+    std::vector<HiddSpec> boards;
     OopAttrBaseScope hiddPCIDeviceAttrBaseScope(IID_Hidd_PCIDevice, true);
     if (!hiddPCIDeviceAttrBaseScope.isOpen())
     {
@@ -97,7 +97,7 @@ namespace Components
                        .tagChild(mBoardsList)
                        .tagChild(MUI::TextBuilder()
                                      .tagFont(MUI::Font::Tiny)
-                                     .tagContents(MUIX_L "Double click on list item to view board attributes.")
+                                     .tagContents(MUIX_L "Click on list item to view board attributes.")
                                      .object())
                        .object())
     {

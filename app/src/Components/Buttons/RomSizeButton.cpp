@@ -59,8 +59,8 @@ namespace Components
     {
         AOS::Dos::FileHandleScope file(filename, AOS::Dos::OpenMode::NewFile, false);
 
-        LONG bytesWritten = file.Write((void *)data, len);
-        if (bytesWritten != (LONG)len)
+        auto bytesWritten = file.Write((void *)data, len);
+        if (bytesWritten && bytesWritten != (LONG)len)
             MuiWarning("Write failed!");
     }
 }

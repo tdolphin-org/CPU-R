@@ -27,7 +27,7 @@ namespace Components
       public:
         BoardAttributesWindow();
 
-        void Open(const BoardInfo &boardInfo); // TODO : pass some Board Attributes
+        void Open(const BoardInfo &boardInfo);
         void Close();
 
         bool isOpen() const
