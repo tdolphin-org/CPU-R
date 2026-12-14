@@ -30,6 +30,10 @@ namespace Components
         // implements pure virtual MCC::ActionListDispatcher
         unsigned long OnActiveEntry() override;
 
+        MCC::DispatchMethodResult OnConstructEntry(struct MUIP_List_Construct *msg) override;
+        MCC::DispatchMethodResult OnDestructEntry(struct MUIP_List_Destruct *msg) override;
+        MCC::DispatchMethodResult OnDisplayEntry(struct MUIP_List_Display *msg) override;
+
       protected:
         MUI::List &muiRoot() const override
         {

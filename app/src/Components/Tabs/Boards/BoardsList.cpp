@@ -7,7 +7,6 @@
 #include "BoardsList.hpp"
 
 #include "Components/DataType/BoardRef.hpp"
-#include "Components/MCC/BoardsList.hpp"
 #include "DataInfo/BoardInfo.hpp"
 #include "PCI/IdDatabase.hpp"
 #include "WindowManager.hpp"
@@ -15,12 +14,13 @@
 #include "amiga_std_light/iostream.hpp"
 #include "amiga_std_light/sstream.hpp"
 #include <iomanip>
+#include <proto/exec.h>
 
 namespace Components
 {
     BoardsList::BoardsList(const std::vector<HiddSpec> &boards)
       : mBoards(boards)
-      , mComponent(MCC::BoardsListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object())
+      , mComponent(MCC::ActionListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object(*this))
     {
         for (auto &board : boards)
         {
@@ -49,6 +49,47 @@ namespace Components
         OpenBoardAttributes(activeEntry);
 
         return 0;
+    }
+
+    MCC::DispatchMethodResult BoardsList::OnConstructEntry(struct MUIP_List_Construct *msg)
+    {
+        auto *copy = static_cast<BoardRef *>(AllocPooled(msg->pool, sizeof(BoardRef)));
+        if (copy)
+            *copy = *reinterpret_cast<BoardRef *>(msg->entry);
+
+        return { reinterpret_cast<unsigned long>(copy), true };
+    }
+
+    MCC::DispatchMethodResult BoardsList::OnDestructEntry(struct MUIP_List_Destruct *msg)
+    {
+        if (msg->entry)
+            FreePooled(msg->pool, reinterpret_cast<APTR>(msg->entry), sizeof(BoardRef));
+
+        return { 0, true };
+    }
+
+    MCC::DispatchMethodResult BoardsList::OnDisplayEntry(struct MUIP_List_Display *msg)
+    {
+        static BoardRef displayBoardRef;
+        auto array = msg->array;
+
+        if (msg->entry)
+        {
+            displayBoardRef = *(BoardRef *)msg->entry;
+            *array++ = displayBoardRef.device;
+            *array++ = displayBoardRef.deviceClass;
+            *array++ = displayBoardRef.vendor;
+            *array = displayBoardRef.additionalInfo;
+        }
+        else
+        {
+            *array++ = MUIX_C "[ID] Product";
+            *array++ = MUIX_C "Class";
+            *array++ = MUIX_C "[ID] Manufacturer";
+            *array = MUIX_C "Info";
+        }
+
+        return { 0, true };
     }
 
     void BoardsList::OpenBoardAttributes(const long activeEntry) const
