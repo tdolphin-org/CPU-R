@@ -11,17 +11,18 @@
 #include "DataInfo/HiddSpec.hpp"
 
 #include "MUI/Group.hpp"
-#include "MUI/List.hpp"
+#include "MUI/Listview.hpp"
 
 #include <vector>
 
 namespace Components
 {
-    class BoardsList : public Root<MUI::List>, public MCC::ActionListDispatcher
+    class BoardsList : public Root<MUI::Listview>, public MCC::ActionListDispatcher
     {
         std::vector<HiddSpec> mBoards;
 
-        MUI::List mComponent;
+        MUI::List mBoardsList;
+        MUI::Listview mComponent;
 
       public:
         explicit BoardsList(const std::vector<HiddSpec> &boards);
@@ -29,15 +30,16 @@ namespace Components
       protected:
         // implements pure virtual MCC::ActionListDispatcher
         unsigned long OnActiveEntry() override;
+        unsigned long OnDoubleClickEntry() override;
 
         MCC::DispatchMethodResult OnConstructEntry(struct MUIP_List_Construct *msg) override;
         MCC::DispatchMethodResult OnDestructEntry(struct MUIP_List_Destruct *msg) override;
         MCC::DispatchMethodResult OnDisplayEntry(struct MUIP_List_Display *msg) override;
 
       protected:
-        MUI::List &muiRoot() const override
+        MUI::Listview &muiRoot() const override
         {
-            return const_cast<MUI::List &>(mComponent);
+            return const_cast<MUI::Listview &>(mComponent);
         }
 
       private:

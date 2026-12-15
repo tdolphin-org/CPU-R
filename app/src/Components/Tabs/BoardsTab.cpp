@@ -97,7 +97,7 @@ namespace Components
                        .tagChild(mBoardsList)
                        .tagChild(MUI::TextBuilder()
                                      .tagFont(MUI::Font::Tiny)
-                                     .tagContents(MUIX_L "Click on list item to view board attributes.")
+                                     .tagContents(MUIX_L "Double-click on list item to view board attributes.")
                                      .object())
                        .object())
     {

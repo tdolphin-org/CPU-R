@@ -8,10 +8,10 @@
 
 #include "Components/DataType/BoardRef.hpp"
 #include "DataInfo/BoardInfo.hpp"
+#include "MUI/Notifier/Notifier.hpp"
 #include "PCI/IdDatabase.hpp"
 #include "WindowManager.hpp"
 
-#include "amiga_std_light/iostream.hpp"
 #include "amiga_std_light/sstream.hpp"
 #include <iomanip>
 #include <proto/exec.h>
@@ -20,8 +20,11 @@ namespace Components
 {
     BoardsList::BoardsList(const std::vector<HiddSpec> &boards)
       : mBoards(boards)
-      , mComponent(MCC::ActionListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object(*this))
+      , mBoardsList(MCC::ActionListBuilder().tagFormat("BAR,BAR,BAR,").tagTitle(true).tagFrame(MUI::Frame::Group).object(*this))
+      , mComponent(MUI::ListviewBuilder().tagList(mBoardsList).tagDoubleClick(true).object())
     {
+        MUI::Notifier::from(mComponent).onDoubleClick(true).notifyObject(mBoardsList).method(MUIM_ActionOnDoubleClickEntry);
+
         for (auto &board : boards)
         {
             const std::string vendorId = board.vendorID != 0 ? ToString::FromHexValue(board.vendorID, 4) : "";
@@ -30,22 +33,35 @@ namespace Components
             auto boardRef = BoardRef { "[" + vendorId + "] " + PCI::IdDatabase::GetVendorName(board.vendorID),
                                        "[" + deviceId + "] " + PCI::IdDatabase::GetDeviceName(board.vendorID, board.deviceID),
                                        PCI::IdDatabase::GetClassName(board.classCode), "" };
-            mComponent.InsertSingleBottom(&boardRef);
+            mBoardsList.InsertSingleBottom(&boardRef);
         }
     }
 
     unsigned long BoardsList::OnActiveEntry()
     {
-        auto activeEntry = mComponent.getActive();
-
-        std::cout << "BoardsList::OnActiveEntry() activeEntry = " << activeEntry << std::endl;
+        auto activeEntry = mBoardsList.getActive();
 
         if (activeEntry < 0)
             return 0;
 
-        std::cout << "going to open board attributes window for entry " << activeEntry << std::endl;
+        if (!WindowManager::instance().getBoardAttributesWindow().isOpen())
+            return 0;
 
-        // when entry is clicked, than open board attributes window (or bring it to front if already open) and show attributes of the board
+        // when entry is selected, than show attributes of the board in the board attributes window (if it is open)
+        OpenBoardAttributes(activeEntry);
+
+        return 0;
+    }
+
+    unsigned long BoardsList::OnDoubleClickEntry()
+    {
+        auto activeEntry = mBoardsList.getActive();
+
+        if (activeEntry < 0)
+            return 0;
+
+        // when entry is double clicked, than open board attributes window (or bring it to front if already open) and show attributes of the
+        // board
         OpenBoardAttributes(activeEntry);
 
         return 0;
