@@ -7,6 +7,7 @@
 #include "BoardAttributesWindow.hpp"
 
 #include "Components/IDs.hpp"
+#include "Core/ToString.hpp"
 #include "MUI/Core/MakeObject.hpp"
 #include "MUI/Notifier/Notifier.hpp"
 #include "Version.hpp"
@@ -17,6 +18,8 @@ namespace Components
       : mVendor(ValueText("Vendor name", "--", true))
       , mDevice(ValueText("Device name", "--", true))
       , mClass(ValueText("Class name", "--", true))
+      , mRomAddress(ValueText("ROM address of the board"))
+      , mRomSize(ValueText("ROM size of the board"))
       , mHeaderGroup(MUI::GroupBuilder()
                          .horizontal()
                          .tagColumns(2)
@@ -26,6 +29,10 @@ namespace Components
                          .tagChild(mDevice)
                          .tagChild(LabelText(MUIX_R "Class:"))
                          .tagChild(mClass)
+                         .tagChild(LabelText(MUIX_R "ROM Address:"))
+                         .tagChild(mRomAddress)
+                         .tagChild(LabelText(MUIX_R "ROM Size:"))
+                         .tagChild(mRomSize)
                          .object())
       , mComponent(MUI::WindowBuilder()
                        .tagTitle("Board Attributes")
@@ -52,6 +59,9 @@ namespace Components
         mVendor.setContents(boardInfo.vendor);
         mDevice.setContents(boardInfo.device);
         mClass.setContents(boardInfo.className);
+
+        mRomAddress.setContents(boardInfo.hiddSpec.romBase != 0 ? ToString::FromHexValue(boardInfo.hiddSpec.romBase, 8) : "N/A");
+        mRomSize.setContents(boardInfo.hiddSpec.romSize != 0 ? ToString::FromBytesValue(boardInfo.hiddSpec.romSize) : "--");
 
         if (mComponent.isOpen())
             return;

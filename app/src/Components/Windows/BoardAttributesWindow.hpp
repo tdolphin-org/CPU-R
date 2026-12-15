@@ -20,6 +20,9 @@ namespace Components
         MUI::Text mDevice;
         MUI::Text mClass;
 
+        MUI::Text mRomAddress;
+        MUI::Text mRomSize;
+
         MUI::Group mHeaderGroup;
 
         MUI::Window mComponent;
