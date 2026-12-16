@@ -60,7 +60,7 @@ namespace Components
         mDevice.setContents(boardInfo.device);
         mClass.setContents(boardInfo.className);
 
-        mRomAddress.setContents(boardInfo.hiddSpec.romBase != 0 ? ToString::FromHexValue(boardInfo.hiddSpec.romBase, 8) : "N/A");
+        mRomAddress.setContents(boardInfo.hiddSpec.romBase != 0 ? ToString::FromHexValue(boardInfo.hiddSpec.romBase, 8) : "--");
         mRomSize.setContents(boardInfo.hiddSpec.romSize != 0 ? ToString::FromBytesValue(boardInfo.hiddSpec.romSize) : "--");
 
         if (mComponent.isOpen())

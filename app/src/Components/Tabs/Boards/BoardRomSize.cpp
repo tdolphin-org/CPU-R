@@ -9,7 +9,7 @@
 namespace Components
 {
     BoardRomSize::BoardRomSize(const unsigned char *romAddress, const unsigned long romSize)
-      : mBoardRomSizeText(MUI::TextBuilder().tagShortHelp("ROM size of the board").tagContents("N/A").object())
+      : mBoardRomSizeText(MUI::TextBuilder().tagShortHelp("ROM size of the board").tagContents("--").object())
       , mBoardRomSizeButton(romAddress, romSize)
       , mComponent(
             MUI::GroupBuilder().horizontal().tagFrame(MUI::Frame::Text).tagChild(mBoardRomSizeText).tagChild(mBoardRomSizeButton).object())
@@ -18,7 +18,7 @@ namespace Components
 
     void BoardRomSize::SetRomData(const unsigned char *romAddress, const unsigned long romSize)
     {
-        mBoardRomSizeText.setContents(romSize ? ToString::FromBytesValue(romSize) : "N/A");
+        mBoardRomSizeText.setContents(romSize ? ToString::FromBytesValue(romSize) : "--");
         mBoardRomSizeButton.SetRomData(romAddress, romSize);
     }
 }
