@@ -44,9 +44,7 @@ namespace Components
                        .tagAltHeight(600)
                        .tagRootObject(MUI::GroupBuilder()
                                           .vertical()
-                                          .tagChild(MUI::MakeObject::HVSpace())
                                           .tagChild(mHeaderGroup)
-                                          .tagChild(MUI::MakeObject::HVSpace())
                                           .object())
                        .object())
     {
