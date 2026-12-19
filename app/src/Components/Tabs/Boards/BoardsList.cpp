@@ -87,6 +87,11 @@ namespace Components
     MCC::DispatchMethodResult BoardsList::OnDisplayEntry(struct MUIP_List_Display *msg)
     {
         static BoardRef displayBoardRef;
+        static char productHeader[] = MUIX_C "[ID] Product";
+        static char classHeader[] = MUIX_C "Class";
+        static char manufacturerHeader[] = MUIX_C "[ID] Manufacturer";
+        static char infoHeader[] = MUIX_C "Info";
+
         auto array = msg->array;
 
         if (msg->entry)
@@ -99,10 +104,10 @@ namespace Components
         }
         else
         {
-            *array++ = MUIX_C "[ID] Product";
-            *array++ = MUIX_C "Class";
-            *array++ = MUIX_C "[ID] Manufacturer";
-            *array = MUIX_C "Info";
+            *array++ = productHeader;
+            *array++ = classHeader;
+            *array++ = manufacturerHeader;
+            *array = infoHeader;
         }
 
         return { 0, true };
