@@ -40,7 +40,8 @@ namespace Components
         if (!fileRequester.request())
             return 0;
 
-        if (const auto fullPath = fileRequester.FullPath(); fullPath.has_value())
+        const auto fullPath = fileRequester.FullPath();
+        if (fullPath.has_value())
         {
             // TODO: map the PCI ROM address to a valid address space if necessary
             saveBufferToFile(fullPath.value(), mRomAddress, mRomSize);

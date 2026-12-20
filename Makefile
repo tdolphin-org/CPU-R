@@ -48,8 +48,6 @@ sub_projects_cross_aros_x86: sub_projects_build
 sub_projects_cross_aros_x86_64: BUILD_TARGET=cross_aros_x86_64
 sub_projects_cross_aros_x86_64: sub_projects_build
 
-AROS_SUB_BUILD_PATH ?= aros/x86_64
-
 build_out:
 	mkdir -p $(OUT_APP_PATH)
 	@for dir in $(SUB_PROJECTS); do \
