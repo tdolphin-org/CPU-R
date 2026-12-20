@@ -7,7 +7,6 @@
 #pragma once
 
 #include "Components/Windows/BoardAttributesWindow.hpp"
-#include "Components/Windows/BusInterfacesSpecWindow.hpp"
 #include "Core/Singleton.hpp"
 #include "MUI/Window.hpp"
 
@@ -18,7 +17,6 @@ class WindowManagerCore
 {
     friend class td::Singleton<WindowManagerCore>;
 
-    Components::BusInterfacesSpecWindow mBusInterfacesSpecWindow;
     Components::BoardAttributesWindow mBoardAttributesWindow;
 
     std::vector<MUI::Window> mAllWindows;
@@ -28,11 +26,6 @@ class WindowManagerCore
 
   public:
     const std::vector<MUI::Window> &getAllWindows() const;
-
-    Components::BusInterfacesSpecWindow &getBusInterfacesSpecWindow()
-    {
-        return mBusInterfacesSpecWindow;
-    }
 
     Components::BoardAttributesWindow &getBoardAttributesWindow()
     {
