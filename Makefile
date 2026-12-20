@@ -19,11 +19,19 @@ include app/appversion.txt
 help: all
 
 all:
+	@echo "make cross_aros_x86 - AROS linux-i386 build (cross compilation on linux)"
 	@echo "make cross_aros_x86_64 - AROS x86_64 build (cross compilation on linux)"
 	@echo "make clean.obj - remove all obj files"
 	@echo "make clean - remove all obj files and executable files"
 
-cross_aros_x86_64: sub_projects_cross_aros_x86_64 build_out
+.PHONY: all cross_aros_x86 cross_aros_x86_64 rebuild_cross_aros_x86 rebuild_cross_aros_x86_64 \
+	sub_projects_build build_out clean.obj clean
+
+cross_aros_x86: sub_projects_cross_aros_x86
+	$(MAKE) AROS_SUB_BUILD_PATH=aros/x86 build_out
+
+cross_aros_x86_64: sub_projects_cross_aros_x86_64
+	$(MAKE) AROS_SUB_BUILD_PATH=aros/x86_64 build_out
 
 sub_projects_build:
 	@echo "------------------------------------------------"
@@ -34,14 +42,19 @@ sub_projects_build:
 	@date
 	@echo "------------------------------------------------"
 
+sub_projects_cross_aros_x86: BUILD_TARGET=cross_aros_x86
+sub_projects_cross_aros_x86: sub_projects_build
+
 sub_projects_cross_aros_x86_64: BUILD_TARGET=cross_aros_x86_64
 sub_projects_cross_aros_x86_64: sub_projects_build
+
+AROS_SUB_BUILD_PATH ?= aros/x86_64
 
 build_out:
 	mkdir -p $(OUT_APP_PATH)
 	@for dir in $(SUB_PROJECTS); do \
-		echo "copy ... " $$dir/out/aros/x86_64/"*" $(OUT_APP_PATH); \
-		cp -R $$dir/out/aros/x86_64/* $(OUT_APP_PATH); \
+		echo "copy ... " $$dir/out/$(AROS_SUB_BUILD_PATH)/"*" $(OUT_APP_PATH); \
+		cp -R $$dir/out/$(AROS_SUB_BUILD_PATH)/* $(OUT_APP_PATH); \
 	done
 	mkdir -p $(OUT_APP_PATH)/images
 	cp -r data/images/* $(OUT_APP_PATH)/images
@@ -67,7 +80,13 @@ clean: clean.obj
 		$(MAKE) clean -C $$dir; \
 	done
 
-rebuild_cross_aros_x86_64: clean cross_aros_x86_64 build_out
+rebuild_cross_aros_x86:
+	$(MAKE) clean
+	$(MAKE) cross_aros_x86
+
+rebuild_cross_aros_x86_64:
+	$(MAKE) clean
+	$(MAKE) cross_aros_x86_64
 
 AOSCPP_PATH ?= ../AmigaOS.cpp.wrapper
 MUICPP_PATH ?= ../AmigaOS.MUI.cpp.wrapper
