@@ -38,7 +38,7 @@ namespace Components
                                                .tagChild(LabelText("Driver:"))
                                                .tagChild(ValueText("driver name", monitor.driverName))
                                                .tagChild(LabelText("Manufacturer:"))
-                                               .tagChild(ValueText("manufacturer name", monitor.manufacturerName))
+                                               .tagChild(ValueText("manufacturer name", monitor.manufacturerName ? monitor.manufacturerName.value() : "--"))
                                                .object());
             }
         }
