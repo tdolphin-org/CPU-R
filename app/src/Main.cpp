@@ -8,12 +8,17 @@
 
 #include "App.hpp"
 
+#include "AOS/Dos/Library.hpp"
+
 #include "amiga_std_light/iostream.hpp"
 #include <proto/dos.h>
 #include <proto/exec.h>
 #include <stdexcept>
+#include <workbench/startup.h>
 
 using namespace std;
+
+std::string ProgName;
 
 int main(int argc, char **argv)
 {
@@ -21,8 +26,15 @@ int main(int argc, char **argv)
     std::cout << __PRETTY_FUNCTION__ << std::endl;
 #endif
 
+    char *path;
+    if (argc == 0)
+        path = (char *)((struct WBStartup *)argv)->sm_ArgList[0].wa_Name;
+    else
+        path = argv[0];
+
     try
     {
+        ProgName = AOS::Dos::Library::libFilePart(path);
         App::instance().Run();
     }
     catch (const runtime_error &e)

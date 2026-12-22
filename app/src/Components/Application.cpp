@@ -12,10 +12,12 @@
 #include "Version.hpp"
 #include "WindowManager.hpp"
 
+extern std::string ProgName;
+
 namespace Components
 {
     Application::Application()
-      : mAppIcon(AOS::Icon::DiskObjectScope("PROGDIR:" CMD_NAME))
+      : mAppIcon(AOS::Icon::DiskObjectScope("PROGDIR:" + ProgName))
       , mComponent(MUI::ApplicationBuilder()
                        .tagAuthor(AUTHORS)
                        .tagBase(CMD_NAME)
