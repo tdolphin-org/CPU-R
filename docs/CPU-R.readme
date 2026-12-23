@@ -23,7 +23,7 @@ README
 REQUIREMENTS
 
  Required:
-  - AROS x86 32-bit
+  - AROS i386 or AROS x86_64
 
 AUTHORS
 
