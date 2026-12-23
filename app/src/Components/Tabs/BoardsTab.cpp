@@ -7,13 +7,17 @@
 #include "BoardsTab.hpp"
 
 #include "AOS/Oop/OopAttrBaseScope.hpp"
+#include "AOS/Oop/OopObjectScope.hpp"
 #include "MUI/Core/MakeObject.hpp"
 
+#include <hardware/pci.h>
 #include <hidd/pci.h>
 #include <proto/oop.h>
 #include <utility/hooks.h>
 
+#ifdef TRACE
 #include "amiga_std_light/iostream.hpp"
+#endif
 
 #include <vector>
 
@@ -39,6 +43,12 @@ static HiddSpec ReadHiddSpec(OOP_Object *dev)
     OOP_GetAttr(dev, aHidd_PCIDevice_RomBase, &romBase);
     OOP_GetAttr(dev, aHidd_PCIDevice_RomSize, &romSize);
 
+    const unsigned long romBar = HIDD_PCIDevice_ReadConfigLong(dev, PCICS_EXPROM_BASE);
+#ifdef TRACE
+    if (romBase != 0)
+        std::cout << "ROM base (PCI bus): 0x" << std::hex << romBase << ", size: " << std::dec << romSize << ", ROM BAR: 0x" << std::hex << romBar << std::dec << std::endl;
+#endif
+
     return { static_cast<unsigned long>(vendorID),
              static_cast<unsigned long>(deviceID),
              static_cast<unsigned long>(classCode),
@@ -46,7 +56,8 @@ static HiddSpec ReadHiddSpec(OOP_Object *dev)
              static_cast<unsigned long>(subsystemVendorID),
              static_cast<unsigned long>(subsystemID),
              static_cast<unsigned long>(romBase),
-             static_cast<unsigned long>(romSize) };
+             static_cast<unsigned long>(romSize),
+             romBar };
 }
 
 static IPTR enumerator(struct Hook *hook, OOP_Object *dev, APTR msg)
@@ -69,13 +80,12 @@ static std::vector<HiddSpec> EnumeratePciDevices()
     }
 
     HiddPCIDeviceAttrBase = hiddPCIDeviceAttrBaseScope.attrBase();
-    OOP_Object *pci = (OOP_Object *)OOP_NewObject(NULL, CLID_Hidd_PCI, NULL);
-    if (pci)
+    OopObjectScope pciScope(AOS::Oop::OopClass::Hidd_PCI, true);
+    if (pciScope.isOpen())
     {
         struct Hook h = { { 0 }, reinterpret_cast<APTR>(enumerator), NULL, &boards };
         struct TagItem tags[] = { { TAG_DONE, 0 } };
-        HIDD_PCI_EnumDevices(pci, &h, tags);
-        OOP_DisposeObject(pci);
+        HIDD_PCI_EnumDevices(pciScope.object(), &h, tags);
     }
     else
     {

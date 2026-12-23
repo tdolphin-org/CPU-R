@@ -48,7 +48,7 @@ MUI_COMPONENTS_LIB = obj/$(SUB_BUILD_PATH)/libmui_components.a
 
 MODULES_COMPONENTS = Components Components/Buttons Components/Core Components/Tabs Components/Tabs/CPU Components/Tabs/Memory Components/Tabs/Expansions \
 	Components/Tabs/Graphics Components/Tabs/Boards Components/Windows Components/Menus Components/MCC
-MODULES = $(MODULES_COMPONENTS) FileResources TextResources DataInfo
+MODULES = $(MODULES_COMPONENTS) FileResources TextResources DataInfo Backend
 
 SRC_DIRS = src $(addprefix src/,$(MODULES))
 SRCS = $(foreach sdir,$(SRC_DIRS),$(wildcard $(sdir)/*.cpp))

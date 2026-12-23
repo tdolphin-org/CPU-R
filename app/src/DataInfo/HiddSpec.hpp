@@ -16,4 +16,5 @@ struct HiddSpec
     unsigned long subsystemID;
     unsigned long romBase;
     unsigned long romSize;
+    unsigned long romBar;
 };

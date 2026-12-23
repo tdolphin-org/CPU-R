@@ -9,6 +9,7 @@
 #include "AOS/ASL/FileRequester.hpp"
 #include "AOS/Dos/FileHandleScope.hpp"
 #include "AOS/Exec/Library.hpp"
+#include "Backend/PciRomProbe.hpp"
 
 namespace Components
 {
@@ -40,12 +41,22 @@ namespace Components
         if (!fileRequester.request())
             return 0;
 
+        const auto probe = Backend::ProbePciRom(reinterpret_cast<unsigned long>(mRomAddress), mRomSize);
+        if (!probe.found)
+        {
+            MuiWarning("ROM device not found!");
+            return 0;
+        }
+
+        if (probe.image.empty())
+        {
+            MuiWarning("ROM signature 0x55AA not found!");
+            return 0;
+        }
+
         const auto fullPath = fileRequester.FullPath();
         if (fullPath.has_value())
-        {
-            // TODO: map the PCI ROM address to a valid address space if necessary
-            saveBufferToFile(fullPath.value(), mRomAddress, mRomSize);
-        }
+            saveBufferToFile(fullPath.value(), probe.image.data(), probe.image.size());
 
         return 0;
     }
@@ -63,5 +74,7 @@ namespace Components
         auto bytesWritten = file.Write((void *)data, len);
         if (bytesWritten && bytesWritten != (LONG)len)
             MuiWarning("Write failed!");
+        else
+            MuiInfo("ROM saved to file: " + filename, "_Ok");
     }
 }
