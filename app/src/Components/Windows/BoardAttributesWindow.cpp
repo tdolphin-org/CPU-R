@@ -19,7 +19,7 @@ namespace Components
       , mDevice(ValueText("Device name", "--", true))
       , mClass(ValueText("Class name", "--", true))
       , mRomAddress(ValueText("ROM address of the board"))
-      , mRomSize(ValueText("ROM size of the board"))
+      , mRomSize(nullptr, 0)
       , mHeaderGroup(MUI::GroupBuilder()
                          .horizontal()
                          .tagColumns(2)
@@ -59,7 +59,7 @@ namespace Components
         mClass.setContents(boardInfo.className);
 
         mRomAddress.setContents(boardInfo.hiddSpec.romBase != 0 ? ToString::FromHexValue(boardInfo.hiddSpec.romBase, 8) : "--");
-        mRomSize.setContents(boardInfo.hiddSpec.romSize != 0 ? ToString::FromBytesValue(boardInfo.hiddSpec.romSize) : "--");
+        mRomSize.SetRomData((const unsigned char *)boardInfo.hiddSpec.romBase, boardInfo.hiddSpec.romSize);
 
         if (mComponent.isOpen())
             return;

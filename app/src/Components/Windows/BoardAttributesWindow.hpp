@@ -21,7 +21,7 @@ namespace Components
         MUI::Text mClass;
 
         MUI::Text mRomAddress;
-        MUI::Text mRomSize;
+        BoardRomSize mRomSize;
 
         MUI::Group mHeaderGroup;
 
